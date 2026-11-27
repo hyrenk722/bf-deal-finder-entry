@@ -128,6 +128,7 @@ function renderDetail(deal) {
     '<p>You save ' + money(deal.usual - deal.sale) + ' off the usual price.</p>' +
     '<p><span class="signal ' + signalClass(deal.signal) + '">' + deal.signal + '</span></p>' +
     '<p class="why">' + escapeHtml(deal.signalWhy) + '</p>' +
+    (deal.window ? '<p class="window">On sale: ' + escapeHtml(deal.window) + '</p>' : '') +
     compare +
     '<p class="checked">Price checked ' + deal.checkedAt + ' ' + CHECK_DAY +
     ' at ' + escapeHtml(deal.source) + '. Prices can change; the store page is the final word.</p>' +
@@ -177,9 +178,11 @@ function bindControls() {
     };
     window.location.search = stateToQuery(next).slice(1);
   });
+  const counts = countBySignal(DEALS);
   document.getElementById("stats").textContent =
-    DEALS.length + " deals &middot; " + distinctValues(DEALS, "store").length +
-    " stores &middot; all prices checked " + CHECK_DAY;
+    DEALS.length + " deals · " + distinctValues(DEALS, "store").length +
+    " stores · " + counts["TRUE LOW"] + " true lows · " +
+    counts["STRONG DEAL"] + " strong deals · all prices checked " + CHECK_DAY;
   window.addEventListener("hashchange", route);
 }
 

@@ -4,7 +4,8 @@
    showed as the regular price. "pct" is (usual - sale) / usual, rounded.
    Signal meanings: TRUE LOW = lowest price the source had ever tracked for
    this listing; STRONG DEAL = a deep cut (30%+ off, or $200+ off a
-   just-released model); ROUTINE SALE = a smaller, common discount. */
+   just-released model); ROUTINE SALE = a smaller, common discount.
+   "window" (when present) is the sale window the source stated. */
 
 const CHECK_DAY = "27 Nov 2026";
 
@@ -170,6 +171,7 @@ const DEALS = [
     pct: 9,
     signal: "ROUTINE SALE",
     signalWhy: "Only $50 off, but this bundle rarely gets any cut at all.",
+    window: "22 Nov – 5 Dec 2026",
     link: "https://www.amazon.com/s?k=Nintendo+Switch+2+Mario+Kart+World+Bundle",
     checkedAt: "13:20",
     source: "beebulletin / Nintendo.com"

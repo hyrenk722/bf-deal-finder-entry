@@ -8,10 +8,11 @@
  */
 
 import { buildDossier } from "./vendor/makefun-frontend.ts";
-import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/* The caps the scorer hands buildDossier for this bounty. */
 const CAPS = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -27,9 +28,32 @@ function outputDir(): string {
   return process.env.MAKEFUN_OUTPUT_DIR || "/output";
 }
 
+/* Every check the hand-in must pass before anything is written. */
+function validate(root: string): string[] {
+  const problems: string[] = [];
+  if (!existsSync(join(root, "app", "index.html"))) {
+    problems.push("app/index.html is missing");
+  }
+  if (!existsSync(join(root, "screenshots"))) {
+    problems.push("screenshots/ is missing");
+  }
+  if (!existsSync(join(root, "vendor", "makefun-frontend.ts"))) {
+    problems.push("vendor/makefun-frontend.ts is missing");
+  }
+  return problems;
+}
+
+function checkGate(root: string): void {
+  const problems = validate(root);
+  if (problems.length > 0) {
+    throw new Error("DealSieve hand-in refused: " + problems.join("; "));
+  }
+}
+
 function handIn(): void {
   const root = repoRoot();
   const out = outputDir();
+  checkGate(root);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   cpSync(join(root, "app"), join(out, "app"), { recursive: true });

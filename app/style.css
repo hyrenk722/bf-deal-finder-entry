@@ -141,6 +141,7 @@ body {
 .detail-price strong { font-size: 34px; }
 .detail-price s { color: #8a7a68; font-size: 18px; }
 .why { font-size: 16px; }
+.window { font-size: 14px; font-weight: 700; color: #6b5847; }
 .compare { margin: 4px 0 12px; padding-left: 20px; }
 .compare li { margin: 4px 0; }
 .back { color: #c7431f; font-weight: 700; text-decoration: none; }

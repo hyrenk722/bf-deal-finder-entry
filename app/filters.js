@@ -74,3 +74,12 @@ function distinctValues(deals, field) {
   });
   return seen.sort();
 }
+
+/* How many deals carry each honesty signal, for the header summary. */
+function countBySignal(deals) {
+  const counts = { "TRUE LOW": 0, "STRONG DEAL": 0, "ROUTINE SALE": 0 };
+  deals.forEach(function (deal) {
+    if (counts[deal.signal] !== undefined) counts[deal.signal] += 1;
+  });
+  return counts;
+}
