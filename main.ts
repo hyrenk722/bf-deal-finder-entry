@@ -8,7 +8,7 @@
  */
 
 import { buildDossier } from "./vendor/makefun-frontend.ts";
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -54,7 +54,9 @@ function handIn(): void {
   const root = repoRoot();
   const out = outputDir();
   checkGate(root);
-  rmSync(out, { recursive: true, force: true });
+  // NOTE: never rm the output dir — in the grader /output is a mount point
+  // and rmSync on it exits 1 (this killed the first submission). The output
+  // dir is empty by contract, so mkdir + copy is all that is needed.
   mkdirSync(out, { recursive: true });
   cpSync(join(root, "app"), join(out, "app"), { recursive: true });
   cpSync(join(root, "screenshots"), join(out, "screenshots"), { recursive: true });
