@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSieve — Real Black Friday Deals, Checked Today</title>
+<meta name="description" content="Black Friday and Cyber Monday deals checked by hand on 27 Nov 2026, with sale price, usual price, discount and an honest signal for each deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <h1>DealSieve</h1>
+    <p class="tagline">Real Black Friday deals, checked today — sale price, usual price, and whether it is really a deal.</p>
+    <p class="stats" id="stats"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="controls" class="controls" action="#" method="get">
+    <label class="field grow">Search
+      <input id="q" name="q" type="search" placeholder="Try “airpods”, “dyson”, “tv”…" autocomplete="off">
+    </label>
+    <label class="field">Category
+      <select id="category" name="category"></select>
+    </label>
+    <label class="field">Store
+      <select id="store" name="store"></select>
+    </label>
+    <label class="field">Minimum discount
+      <select id="mind" name="mind"></select>
+    </label>
+    <label class="field">Sort
+      <select id="sort" name="sort"></select>
+    </label>
+    <button class="apply" type="submit">Apply</button>
+  </form>
+
+  <p id="count" class="count" aria-live="polite"></p>
+  <div id="grid" class="grid"></div>
+  <div id="detail" hidden></div>
+
+  <section class="method">
+    <h2>How these prices were checked</h2>
+    <p>Every deal on this page was read from the named store or from a deals
+    source that names the store, on 27 November 2026, between 13:18 and 13:21
+    Vietnam time. Each card shows when its price was checked and where it was
+    read. The signal on each deal says what the evidence supports:</p>
+    <ul>
+      <li><strong>TRUE LOW</strong> — the lowest price the source had ever tracked for that listing.</li>
+      <li><strong>STRONG DEAL</strong> — a deep cut: 30% or more off, or $200 or more off a just-released model.</li>
+      <li><strong>ROUTINE SALE</strong> — a smaller discount, or a price that comes around often.</li>
+    </ul>
+    <p>Prices move fast on Black Friday. The store page is the final word —
+    if it disagrees with this page, trust the store.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>DealSieve — a Black Friday 2026 deal finder. Prices checked 27 Nov 2026.
+    Store names belong to their owners; links go to the stores.</p>
+  </div>
+</footer>
+
+<script src="deals.js"></script>
+<script src="filters.js"></script>
+<script src="render.js"></script>
+</body>
+</html>
