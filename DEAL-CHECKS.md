@@ -1,4 +1,4 @@
-# DEAL-CHECKS — black-friday-deal-finder-01 (round 3, 28 Nov 2026)
+# DEAL-CHECKS — black-friday-deal-finder-01 (round 4, 29 Nov 2026)
 # One line per deal changed in this round: product | store | sale | usual | % | signal | what changed | source + time checked (VN, 28/11/2026, 10:05–10:25 unless noted)
 # % = (usual - sale) / usual, rounded. Signal rule (the site's own): STRONG DEAL = 30%+ off, or $200+ off a just-released model.
 # All other deals keep their 27 Nov 2026 check (see app/deals.js). Prices move fast; the store page is the final word.
@@ -24,3 +24,17 @@ Sonos Arc Ultra Soundbar Bundle | Costco | $849.99 | $1099.99 | 23% | ROUTINE SA
 # - Lenovo IdeaPad 5a, usual $999: KEPT for this config. Walmart's own was-price is $999 for the Ryzen AI 7 445 / 16GB / 1TB config (walmart.com rollback listing + Black Friday ad). PCWorld's $899.99 MSRP is the entry config (Ryzen AI 5 430 / 512GB), not this one.
 # - Fire TV Stick 4K, link: KEPT as a search link. Could not pin the exact 2025 model (4K Select B0C6W3D4RM vs 4K Plus B0F7Z4QZTT vs newest-gen 4K) — no guessing.
 # - Price moves seen 28/11, NOT applied (records keep their 27/11 checked prices; the site dates every price): Target AirPods Pro 3 now $149.99 (target.com, crawled <1h ago); Walmart AirPods Pro 3 $149 per Mashable 23/11. Amazon $149 is still the cheapest of the three.
+
+# ROUND 4 — 29 Nov 2026, 00:03–00:15 VN. One line per deal changed in this round.
+# % = (usual - sale) / usual, rounded. Entry now 30 deals (LEGO removed, see below).
+
+Sony WH-1000XM6 Headphones | Amazon | $348 | $459.99 | 24% | TRUE LOW | usual $449.99 → $459.99; signalWhy "$102 off" → "$112 off"; re-checked 29 Nov 00:15 | PCWorld 28/11 + Gizmodo 27/11 + Product Bible: "$348 (was $459.99), record-low"; $449.99 was the launch price, the new colourway (May 2026) lists at $459.99
+KitchenAid Classic 4.5-Qt Stand Mixer | Amazon | $279.99 | $399.99 | 30% | STRONG DEAL | sale $349.95 → $279.99; usual $499.95 → $399.99; signal TRUE LOW → STRONG DEAL (30%, at the threshold); signalWhy rewritten; re-checked 29 Nov 00:15 | ASIN B003OXNBYC = Classic K45SS Onyx Black, $279.99 (was $399.99), sold by Amazon.com, verified on the listing by NoFluffDeals (morning 28/11); Product Bible 22/11 confirms Classic $279.99; TRUE LOW rejected — The Manual recorded Classic at $254.99 (late 2025); the $349.95 figure is the Artisan 5-Qt, a different mixer
+Amazon Fire TV Stick 4K | Amazon | $24.99 | $59.99 | 58% | STRONG DEAL | sale $24 → $24.99; usual $49.99 → $59.99; signalWhy kept; source Tom's Guide → 9to5Toys / Android Police; re-checked 29 Nov 00:15 | 2026 model sells at $24.99, Reg $59.99, 58% off; $49.99 was the list price of the 4K Plus
+EA Sports FC 27 (PS5) | Amazon | $29.99 | $69.99 | 57% | STRONG DEAL | sale $29 → $29.99; usual $69 → $69.99; signalWhy "58% off" → "57% off, $29.99 (was $69.99)"; source theworlddata → Beebom / DansDeals; re-checked 29 Nov 00:15 | Beebom / DansDeals
+Apple AirPods Pro 3 | Walmart | $149 | $249 | 40% | STRONG DEAL | sale $179 → $149; signal ROUTINE SALE → STRONG DEAL (40%, $100 off); signalWhy rewritten; re-checked 29 Nov 00:03 | 9to5Toys 23/11 + macprices / CNN Underscored / DealNews; dailydealcodes verified evening 27/11 ($149, in stock, sold by Walmart.com); now matches Amazon's $149, the lowest price yet for this pair
+Samsung Galaxy S26 FE | Best Buy | $499.99 | $699.99 | 29% | STRONG DEAL | link: search → https://www.bestbuy.com/product/samsung-galaxy-s26-fe-128gb-unlocked-graphite/6687704 | Best Buy product page, SKU 6687704 Graphite (Blueberry SKU 6687708), $499.99, Save $200, Comp. Value $699.99; price/signal unchanged
+LEGO Star Wars Darth Vader Minifigure 75461 (1028 pc) | Target | REMOVED | $99.99 = usual | — | — | record removed 29 Nov 00:02 — deal expired: Target product page shows $99.99 (= usual), Slickdeals lists it as expired; entry now 30 deals | Target product page (opened directly 00:02 VN 29/11) + Slickdeals
+
+# Checked 29/11, NO change:
+# - Samsung 55-inch M70H Mini-LED TV (Sam's Club): signal stays ROUTINE SALE. Slickdeals calls it "lowest price we've tracked", but $297.99 has been flat since 28/10 and is only 14% off — raising it to TRUE LOW would inflate the label. Decided, not re-litigated in this round.

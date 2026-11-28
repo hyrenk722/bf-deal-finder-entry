@@ -1,9 +1,12 @@
 /* DealSieve deal data.
    Every price below was read from the named source on 27 Nov 2026 (see the
-   "source" field and the "checkedAt" time); the Sony XM6 usual price was
-   re-checked on 28 Nov 2026. "usual" is the price the source showed as the
-   regular price. The discount shown is computed from sale and usual, so no
-   stored percentage can drift from what the card shows.
+   "source" field and the "checkedAt" time); some prices were re-checked on
+   28–29 Nov 2026 (Sony XM6, KitchenAid, Fire TV Stick 4K, FC 27 and the
+   Walmart AirPods Pro 3 were re-checked on 29 Nov; one expired deal
+   was removed on 29 Nov 2026). "usual" is the price
+   the source showed as the regular price. The discount shown is computed
+   from sale and usual, so no stored percentage can drift from what the
+   card shows.
    Signal meanings: TRUE LOW = lowest price the source had ever tracked for
    this listing; STRONG DEAL = a deep cut (30%+ off, or $200+ off a
    just-released model); ROUTINE SALE = a smaller, common discount.
@@ -75,13 +78,13 @@ const DEALS = [
     store: "Amazon",
     category: "Tech",
     sale: 348,
-    usual: 449.99,
+    usual: 459.99,
     signal: "TRUE LOW",
-    signalWhy: "$102 off and a new low price, per CNN Underscored.",
+    signalWhy: "$112 off and a new low price, per Product Bible.",
     link: "https://www.amazon.com/dp/B0F3PT1VBL",
-    checkedAt: "10:10",
-    checkedDay: "28 Nov 2026",
-    source: "CNN Underscored"
+    checkedAt: "00:15",
+    checkedDay: "29 Nov 2026",
+    source: "PCWorld / Product Bible"
   },
   {
     id: "kitchenaid-classic-amazon",
@@ -89,13 +92,14 @@ const DEALS = [
     name: "KitchenAid Classic 4.5-Qt Stand Mixer",
     store: "Amazon",
     category: "Home & Kitchen",
-    sale: 349.95,
-    usual: 499.95,
-    signal: "TRUE LOW",
-    signalWhy: "Best price in over a year in most colours, per BuzzFeed Shopping.",
+    sale: 279.99,
+    usual: 399.99,
+    signal: "STRONG DEAL",
+    signalWhy: "30% off the Classic 4.5-Qt (K45SS, Onyx Black) at $279.99, verified on the Amazon listing; the $349.95 figure going around is the Artisan 5-Qt, a different mixer.",
     link: "https://www.amazon.com/dp/B003OXNBYC",
-    checkedAt: "13:20",
-    source: "BuzzFeed Shopping"
+    checkedAt: "00:15",
+    checkedDay: "29 Nov 2026",
+    source: "NoFluffDeals / Product Bible"
   },
   {
     id: "samsung-frame-65-amazon",
@@ -145,13 +149,14 @@ const DEALS = [
     name: "Amazon Fire TV Stick 4K",
     store: "Amazon",
     category: "Tech",
-    sale: 24,
-    usual: 49.99,
+    sale: 24.99,
+    usual: 59.99,
     signal: "STRONG DEAL",
-    signalWhy: "More than half off the regular price, per Tom's Guide.",
+    signalWhy: "More than half off the regular price, per 9to5Toys.",
     link: "https://www.amazon.com/s?k=Amazon+Fire+TV+Stick+4K",
-    checkedAt: "13:18",
-    source: "Tom's Guide"
+    checkedAt: "00:15",
+    checkedDay: "29 Nov 2026",
+    source: "9to5Toys / Android Police"
   },
   {
     id: "switch-2-bundle-amazon",
@@ -174,13 +179,14 @@ const DEALS = [
     name: "EA Sports FC 27 (PS5)",
     store: "Amazon",
     category: "Gaming",
-    sale: 29,
-    usual: 69,
+    sale: 29.99,
+    usual: 69.99,
     signal: "STRONG DEAL",
-    signalWhy: "58% off a just-released game, per the biggest-deals table.",
+    signalWhy: "57% off a just-released game, $29.99 (was $69.99).",
     link: "https://www.amazon.com/dp/B0H9SYK5Q7",
-    checkedAt: "13:18",
-    source: "theworlddata"
+    checkedAt: "00:15",
+    checkedDay: "29 Nov 2026",
+    source: "Beebom / DansDeals"
   },
   {
     id: "tcl-65-4k-bestbuy",
@@ -262,7 +268,7 @@ const DEALS = [
     usual: 699.99,
     signal: "STRONG DEAL",
     signalWhy: "$200 off, from Best Buy's own Black Friday release.",
-    link: "https://www.bestbuy.com/site/searchpage.jsp?st=Samsung+Galaxy+S26+FE",
+    link: "https://www.bestbuy.com/product/samsung-galaxy-s26-fe-128gb-unlocked-graphite/6687704",
     checkedAt: "13:19",
     source: "Best Buy release via newsunc"
   },
@@ -286,13 +292,14 @@ const DEALS = [
     name: "Apple AirPods Pro 3",
     store: "Walmart",
     category: "Tech",
-    sale: 179,
+    sale: 149,
     usual: 249,
-    signal: "ROUTINE SALE",
-    signalWhy: "$70 off; Amazon has the same pair lower, see the comparison on the detail page.",
+    signal: "STRONG DEAL",
+    signalWhy: "$100 off — now matches Amazon's $149.",
     link: "https://www.walmart.com/ip/AirPods-nbsp-Pro-nbsp-3/17835006350",
-    checkedAt: "13:19",
-    source: "neeshu"
+    checkedAt: "00:03",
+    checkedDay: "29 Nov 2026",
+    source: "9to5Toys / CNN Underscored"
   },
   {
     id: "hp-14-laptop-walmart",
@@ -391,20 +398,6 @@ const DEALS = [
     link: "https://www.target.com/s?searchTerm=KitchenAid+hand+mixer",
     checkedAt: "13:21",
     source: "benable"
-  },
-  {
-    id: "lego-darth-vader-target",
-    group: null,
-    name: "LEGO Star Wars Darth Vader Minifigure 75461 (1028 pc)",
-    store: "Target",
-    category: "Toys",
-    sale: 60,
-    usual: 100,
-    signal: "STRONG DEAL",
-    signalWhy: "$40 off with free shipping, per the Slickdeals front page.",
-    link: "https://www.target.com/s?searchTerm=LEGO+Star+Wars+Darth+Vader+75461",
-    checkedAt: "13:21",
-    source: "Slickdeals"
   },
   {
     id: "sonos-arc-ultra-costco",

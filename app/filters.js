@@ -49,8 +49,20 @@ function sortDeals(deals, sortKey) {
   } else if (sortKey === "price") {
     list.sort(function (a, b) { return a.sale - b.sale; });
   } else if (sortKey === "newest") {
+    /* Day first, then time: five records were re-checked on 29 Nov at
+       00:03/00:15, which sorts after 27 Nov 13:21 as a bare "HH:MM"
+       string. All checks fall in 27–29 Nov 2026, one month, so the
+       "day + time" string orders the same as real time. Records without
+       checkedDay were checked on CHECK_DAY (27 Nov 2026); filters.js
+       runs standalone in tests too, so fall back to that date here. */
+    var fallbackDay = "27 Nov 2026";
+    var dayOf = function (deal) {
+      return deal.checkedDay || (typeof CHECK_DAY !== "undefined" ? CHECK_DAY : fallbackDay);
+    };
     list.sort(function (a, b) {
-      if (a.checkedAt !== b.checkedAt) return a.checkedAt < b.checkedAt ? 1 : -1;
+      var ka = dayOf(a) + " " + a.checkedAt;
+      var kb = dayOf(b) + " " + b.checkedAt;
+      if (ka !== kb) return ka < kb ? 1 : -1;
       return rankDeal(b) - rankDeal(a);
     });
   } else {

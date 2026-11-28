@@ -191,7 +191,7 @@ function bindControls() {
   document.getElementById("stats").textContent =
     DEALS.length + " deals · " + distinctValues(DEALS, "store").length +
     " stores · " + counts["TRUE LOW"] + " true lows · " +
-    counts["STRONG DEAL"] + " strong deals · prices checked 27–28 Nov 2026";
+    counts["STRONG DEAL"] + " strong deals · prices checked 27–29 Nov 2026";
   window.addEventListener("hashchange", route);
 }
 
