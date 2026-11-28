@@ -177,3 +177,18 @@ body {
   .detail-card { padding: 16px; }
   .detail-card h2 { font-size: 22px; }
 }
+
+/* Compact two-column controls on phones: search spans the full width,
+   the four selects sit two by two, Apply spans the full width — the
+   filter bar stops eating most of a phone screen. */
+@media (max-width: 640px) {
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px;
+  }
+  .field.grow { grid-column: 1 / -1; }
+  .field input, .field select { padding: 7px 8px; }
+  .apply { grid-column: 1 / -1; padding: 9px 12px; }
+}

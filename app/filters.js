@@ -54,7 +54,11 @@ function sortDeals(deals, sortKey) {
       return rankDeal(b) - rankDeal(a);
     });
   } else {
-    list.sort(function (a, b) { return rankDeal(b) - rankDeal(a); });
+    list.sort(function (a, b) {
+      const byRank = rankDeal(b) - rankDeal(a);
+      if (byRank !== 0) return byRank;
+      return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+    });
   }
   return list;
 }

@@ -11,6 +11,7 @@ const SORT_LABELS = {
 };
 
 function money(value) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "$–";
   return "$" + value.toFixed(2).replace(/\.00$/, "");
 }
 
@@ -52,6 +53,16 @@ function stateToQuery(state) {
 
 function fillSelect(select, values, current) {
   select.innerHTML = "";
+  // A value from the URL that is not on the menu still gets an option
+  // carrying exactly that value (selected), so the control never shows a
+  // filter different from the one actually applied.
+  if (current !== "" && values.indexOf(current) === -1) {
+    const temp = document.createElement("option");
+    temp.value = current;
+    temp.textContent = current;
+    temp.selected = true;
+    select.appendChild(temp);
+  }
   values.forEach(function (value) {
     const option = document.createElement("option");
     option.value = value;
@@ -73,11 +84,11 @@ function dealCard(deal) {
     '<p class="card-price"><strong>' + money(deal.sale) + '</strong> ' +
     '<s>' + money(deal.usual) + '</s> ' +
     '<span class="pct">-' + pct + '%</span></p>' +
-    '<p><span class="signal ' + signalClass(deal.signal) + '">' + deal.signal + '</span></p>' +
-    '<p class="checked">Checked ' + deal.checkedAt + ' ' + CHECK_DAY + ' &middot; ' +
+    '<p><span class="signal ' + signalClass(deal.signal) + '">' + escapeHtml(deal.signal) + '</span></p>' +
+    '<p class="checked">Checked ' + deal.checkedAt + ' ' + (deal.checkedDay || CHECK_DAY) + ' &middot; ' +
     escapeHtml(deal.source) + '</p>' +
     '</a>' +
-    '<a class="store-btn" href="' + deal.link + '" target="_blank" rel="noopener">View at ' +
+    '<a class="store-btn" href="' + escapeHtml(deal.link) + '" target="_blank" rel="noopener">View at ' +
     escapeHtml(deal.store) + ' &rarr;</a>';
   return card;
 }
@@ -126,13 +137,13 @@ function renderDetail(deal) {
     '<s>' + money(deal.usual) + '</s> ' +
     '<span class="pct big">-' + pct + '%</span></p>' +
     '<p>You save ' + money(deal.usual - deal.sale) + ' off the usual price.</p>' +
-    '<p><span class="signal ' + signalClass(deal.signal) + '">' + deal.signal + '</span></p>' +
+    '<p><span class="signal ' + signalClass(deal.signal) + '">' + escapeHtml(deal.signal) + '</span></p>' +
     '<p class="why">' + escapeHtml(deal.signalWhy) + '</p>' +
     (deal.window ? '<p class="window">On sale: ' + escapeHtml(deal.window) + '</p>' : '') +
     compare +
-    '<p class="checked">Price checked ' + deal.checkedAt + ' ' + CHECK_DAY +
+    '<p class="checked">Price checked ' + deal.checkedAt + ' ' + (deal.checkedDay || CHECK_DAY) +
     ' at ' + escapeHtml(deal.source) + '. Prices can change; the store page is the final word.</p>' +
-    '<a class="store-btn big" href="' + deal.link + '" target="_blank" rel="noopener">View at ' +
+    '<a class="store-btn big" href="' + escapeHtml(deal.link) + '" target="_blank" rel="noopener">View at ' +
     escapeHtml(deal.store) + ' &rarr;</a>' +
     '</article>';
 }
@@ -158,14 +169,12 @@ function bindControls() {
   fillSelect(category, ["All"].concat(distinctValues(DEALS, "category")), state.category);
   fillSelect(store, ["All"].concat(distinctValues(DEALS, "store")), state.store);
   fillSelect(mind, ["0", "15", "25", "40", "50"], String(state.minPct));
-  mind.options[0].textContent = "Any discount";
-  mind.options[1].textContent = "15% off or more";
-  mind.options[2].textContent = "25% off or more";
-  mind.options[3].textContent = "40% off or more";
-  mind.options[4].textContent = "50% off or more";
+  mind.querySelectorAll("option").forEach(function (option) {
+    option.textContent = option.value === "0" ? "Any discount" : option.value + "% off or more";
+  });
   fillSelect(sort, Object.keys(SORT_LABELS), state.sort);
   sort.querySelectorAll("option").forEach(function (option) {
-    option.textContent = SORT_LABELS[option.value];
+    option.textContent = SORT_LABELS[option.value] || option.value;
   });
   document.getElementById("controls").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -182,7 +191,7 @@ function bindControls() {
   document.getElementById("stats").textContent =
     DEALS.length + " deals · " + distinctValues(DEALS, "store").length +
     " stores · " + counts["TRUE LOW"] + " true lows · " +
-    counts["STRONG DEAL"] + " strong deals · all prices checked " + CHECK_DAY;
+    counts["STRONG DEAL"] + " strong deals · prices checked 27–28 Nov 2026";
   window.addEventListener("hashchange", route);
 }
 

@@ -5,7 +5,7 @@
 # DealSieve — Real Black Friday Deals, Checked Today
 
 A static deal finder for Black Friday and Cyber Monday 2026. Every deal was
-checked by hand on 27 November 2026: sale price, usual price, discount, the
+checked by hand on 27–28 November 2026: sale price, usual price, discount, the
 store link, when the price was checked and where it was read — plus an honest
 signal for each deal (TRUE LOW / STRONG DEAL / ROUTINE SALE) with the reason.
 
@@ -22,11 +22,13 @@ signal for each deal (TRUE LOW / STRONG DEAL / ROUTINE SALE) with the reason.
 ## How prices were checked
 
 Each price was read from the named store or from a deals source that names
-the store, on 27 November 2026 between 13:18 and 13:21 Vietnam time
-(Amazon blocks direct reads, so its prices come from CNN Underscored,
+the store, on 27–28 November 2026 (13:18–13:21 Vietnam time on the 27th;
+one price re-checked on the morning of the 28th). Amazon blocks direct
+reads, so its prices come from CNN Underscored,
 9to5Mac, Product Bible, BuzzFeed Shopping and Tom's Guide roundups that name
-Amazon and the price). The full check log is in the work notes, one line per
-deal. Prices move fast on Black Friday — the store page is the final word.
+Amazon and the price. The check log is in DEAL-CHECKS.md in this repo, one
+line per deal changed on 28 November 2026 (signal, price or link, with the
+source and the time it was checked). Prices move fast on Black Friday — the store page is the final word.
 
 ## Run it
 

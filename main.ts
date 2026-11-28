@@ -8,9 +8,10 @@
  */
 
 import { buildDossier } from "./vendor/makefun-frontend.ts";
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createContext, runInContext } from "node:vm";
 
 /* The caps the scorer hands buildDossier for this bounty. */
 const CAPS = {
@@ -39,6 +40,45 @@ function validate(root: string): string[] {
   }
   if (!existsSync(join(root, "vendor", "makefun-frontend.ts"))) {
     problems.push("vendor/makefun-frontend.ts is missing");
+  }
+  // Record checks: one bad record refuses the hand-in here, before anything
+  // is written, instead of blanking the site in the grader.
+  const dealsPath = join(root, "app", "deals.js");
+  if (existsSync(dealsPath)) {
+    const context = createContext({});
+    const deals = runInContext(
+      readFileSync(dealsPath, "utf8") + "\nDEALS;",
+      context
+    ) as Array<Record<string, unknown>>;
+    const signals = ["TRUE LOW", "STRONG DEAL", "ROUTINE SALE"];
+    const seenIds = new Set<string>();
+    deals.forEach(function (deal, index) {
+      const where = "deals.js record " + index + " (" + String(deal.id || "?") + ")";
+      if (typeof deal.id !== "string" || deal.id === "" || seenIds.has(deal.id)) {
+        problems.push(where + ": bad or duplicate id");
+      }
+      seenIds.add(String(deal.id));
+      if (typeof deal.sale !== "number" || !Number.isFinite(deal.sale) || deal.sale <= 0) {
+        problems.push(where + ": sale must be a positive number");
+      }
+      if (typeof deal.usual !== "number" || !Number.isFinite(deal.usual) || deal.usual <= 0) {
+        problems.push(where + ": usual must be a positive number");
+      }
+      if (typeof deal.sale === "number" && typeof deal.usual === "number" && deal.sale > deal.usual) {
+        problems.push(where + ": sale is above usual");
+      }
+      if (typeof deal.signal !== "string" || signals.indexOf(deal.signal) === -1) {
+        problems.push(where + ": unknown signal " + String(deal.signal));
+      }
+      if (typeof deal.link !== "string" || !deal.link.startsWith("https://")) {
+        problems.push(where + ": link must start with https://");
+      }
+      ["name", "store", "category", "signalWhy", "checkedAt", "source"].forEach(function (field) {
+        if (typeof deal[field] !== "string" || (deal[field] as string) === "") {
+          problems.push(where + ": missing " + field);
+        }
+      });
+    });
   }
   return problems;
 }

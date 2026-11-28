@@ -1,0 +1,26 @@
+# DEAL-CHECKS — black-friday-deal-finder-01 (round 3, 28 Nov 2026)
+# One line per deal changed in this round: product | store | sale | usual | % | signal | what changed | source + time checked (VN, 28/11/2026, 10:05–10:25 unless noted)
+# % = (usual - sale) / usual, rounded. Signal rule (the site's own): STRONG DEAL = 30%+ off, or $200+ off a just-released model.
+# All other deals keep their 27 Nov 2026 check (see app/deals.js). Prices move fast; the store page is the final word.
+
+Apple AirPods Pro 3 | Amazon | $149 | $249 | 40% | TRUE LOW | link: search → https://www.amazon.com/dp/B0FQFB8FMG | ASIN B0FQFB8FMG, Amazon listing + readerspice/tinytechbox, 10:08
+Apple AirPods Pro 3 | Target | $169.99 | $249 | 32% | STRONG DEAL | link: search → https://www.target.com/p/ap2022-true-wireless-bluetooth-headphones/-/A-85978609 | Target Product API doc, TCIN 85978609 = AirPods Pro 3, 10:20
+Apple AirPods Pro 3 | Walmart | $179 | $249 | 28% | ROUTINE SALE | signal STRONG DEAL → ROUTINE SALE (28% / $70, breaks the STRONG rule); link: search → https://www.walmart.com/ip/AirPods-nbsp-Pro-nbsp-3/17835006350 | Walmart product page shows Now $179.00, was $249.00, 10:12
+Dyson V9 Motorbar Cordless Vacuum | Amazon | $270 | $599.99 | 55% | TRUE LOW | link: search → https://www.amazon.com/dp/B0FCVM3PZN; usual $599.99 CONFIRMED, no change | ASIN B0FCVM3PZN, Amazon listing; usual "$269.99 from $599.99" per mom.travel (Business Insider) + CNN Underscored 55% off, 10:05
+Marshall Acton III Bluetooth Speaker | Amazon | $170 | $299.99 | 43% | TRUE LOW | link: search → https://www.amazon.com/dp/B0BC27MM5Z | ASIN B0BC27MM5Z (black), Amazon listing, 10:08
+Sony WH-1000XM6 Headphones | Amazon | $348 | $449.99 | 23% | TRUE LOW | usual $460 → $449.99; pct 24% → 23%; signalWhy "$112 off" → "$102 off"; re-checked 28 Nov 10:10 | List/MSRP $449.99 per Sony launch announcement, TechRadar, nextinterrupt, gizmochina; $348 current Amazon price per nextinterrupt + itechguides, 10:05
+Roborock Qrevo S Pro Robot Vacuum and Mop | Amazon | $380 | $700 | 46% | TRUE LOW | link: search → https://www.amazon.com/dp/B0GGRSMXKN | ASIN B0GGRSMXKN (US black), Amazon listing + dealsspy (list $699.99, $379.99), 10:08
+EA Sports FC 27 (PS5) | Amazon | $29 | $69 | 58% | STRONG DEAL | link: search → https://www.amazon.com/dp/B0H9SYK5Q7 | SKU B0H9SYK5Q7, list $69.99, dealsspy + dealope ($29.99 at Amazon), 10:15
+TCL 65-inch 4K UHD HDR Smart TV with Fire TV | Best Buy | $229.99 | $469.99 | 51% | STRONG DEAL | link: search → https://www.bestbuy.com/product/tcl-65-s4cf-series-4k-uhd-hdr-smart-tv-with-fire-tv-2026/J36QYTHZVP | Best Buy product page, SKU 6687112, $229.99, save $240, comp $469.99, 10:15
+Shark PowerDetect Speed Cordless Vacuum | Best Buy | $199.99 | $499.99 | 60% | STRONG DEAL | link: search → https://www.bestbuy.com/product/shark-powerdetect-speed-cordless-stick-vacuum-cleaner-hepa-filtration-60-min-runtime-ia1121-ivory/JXJVXL847Y | Best Buy product page, SKU 6689453, $199.99, save $300, comp $499.99, 10:12
+Sony WH-1000XM5 Headphones | Best Buy | $169 | $398 | 58% | STRONG DEAL | link: search → https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG | Best Buy product page, SKU 6505727, $169.99, save $228.01 from $398, 10:12
+LG 48-inch B6 OLED TV | Best Buy | $599 | $1199 | 50% | STRONG DEAL | link: search → https://www.bestbuy.com/product/lg-48-class-b6-oled-ai-4k-smart-webos-tv-with-perfect-black-vivid-color-and-magic-remote-2026/JJ8VPZZCTJ | Best Buy product page, SKU 6679051, $599.99, save $600, comp $1,199.99, 10:18
+Samsung 65-inch 4K Smart TV | Target | $299.99 | $399.99 | 25% | ROUTINE SALE | signal STRONG DEAL → ROUTINE SALE (25% / $100, breaks the STRONG rule) | Rule re-applied 28/11; price unchanged from 27/11 check
+Dyson V8 Cyclone Cordless Vacuum | Target | $299.99 | $399.99 | 25% | ROUTINE SALE | signal STRONG DEAL → ROUTINE SALE (25% / $100, breaks the STRONG rule) | Rule re-applied 28/11; price unchanged from 27/11 check
+Sonos Arc Ultra Soundbar Bundle | Costco | $849.99 | $1099.99 | 23% | ROUTINE SALE | signal STRONG DEAL → ROUTINE SALE (23% / $250, Arc Ultra released Oct 2024, not just-released) | Rule re-applied 28/11; price unchanged from 27/11 check
+
+# Checked 28/11, NO change:
+# - MacBook Air 13" (M5, 16GB/512GB), usual $1299: CONFIRMED. MacObserver: "$1,299 list price… exactly what Apple charges for this base configuration"; AppleInsider MSRP $1299. The $1099 figure was the pre-June-2026 launch price (Apple raised it 25 Jun 2026). Signal stays STRONG DEAL ($250 off a just-released model).
+# - Lenovo IdeaPad 5a, usual $999: KEPT for this config. Walmart's own was-price is $999 for the Ryzen AI 7 445 / 16GB / 1TB config (walmart.com rollback listing + Black Friday ad). PCWorld's $899.99 MSRP is the entry config (Ryzen AI 5 430 / 512GB), not this one.
+# - Fire TV Stick 4K, link: KEPT as a search link. Could not pin the exact 2025 model (4K Select B0C6W3D4RM vs 4K Plus B0F7Z4QZTT vs newest-gen 4K) — no guessing.
+# - Price moves seen 28/11, NOT applied (records keep their 27/11 checked prices; the site dates every price): Target AirPods Pro 3 now $149.99 (target.com, crawled <1h ago); Walmart AirPods Pro 3 $149 per Mashable 23/11. Amazon $149 is still the cheapest of the three.
